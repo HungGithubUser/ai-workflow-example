@@ -1,0 +1,12 @@
+{
+  "name": "ai-workflow-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Example Claude Code skill: take a Jira ticket to a green pull request.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
