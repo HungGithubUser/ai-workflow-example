@@ -48,7 +48,7 @@ The example [`settings.json`](https://code.claude.com/docs/en/permissions) allow
 - Tokens stay in environment variables. The script reads them at runtime and never prints or stores them.
 - Use a Jira API token for an account with the minimum permissions (read access is enough).
 
-With plain `gh auth login` the agent acts as you. For a hard guarantee, give `gh` a separate fine-grained token (`GH_TOKEN`) without merge rights, and use branch protection that requires review.
+With plain `gh auth login` the agent acts as you. A token cannot allow pushing but not merging: on GitHub, merging needs `Contents: write`, the same permission as `git push`. For a hard guarantee, give the agent its own GitHub account with the Write role and put that account's fine-grained token in `GH_TOKEN`. Then require a pull request with one approval, and approval of the most recent push, on the target branch, and keep the agent's account off the bypass list. An author cannot approve their own pull request, so nothing merges until you approve it.
 
 ## Limits
 
