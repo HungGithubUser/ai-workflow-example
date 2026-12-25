@@ -61,4 +61,4 @@ With plain `gh auth login` the agent acts as you. A token cannot allow pushing b
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). By Duong Quang Hung, [Reliable Backend](https://hunggithubuser.github.io/reliable-backend/en.html).
