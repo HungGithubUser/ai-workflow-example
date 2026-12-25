@@ -46,6 +46,7 @@ The example [`settings.json`](https://code.claude.com/docs/en/permissions) allow
 - Claude never merges. The skill forbids `gh pr merge`, and the settings deny its common forms.
 - You approve every push, PR creation and comment.
 - Tokens stay in environment variables. The script reads them at runtime and never prints or stores them.
+- Ticket and comment text goes straight to the agent. Text written by a stranger can carry instructions for it, so read the ticket yourself first if outsiders can write in your Jira or on your pull requests.
 - Use a Jira API token for an account with the minimum permissions (read access is enough).
 
 With plain `gh auth login` the agent acts as you. A token cannot allow pushing but not merging: on GitHub, merging needs `Contents: write`, the same permission as `git push`. For a hard guarantee, give the agent its own GitHub account with the Write role and put that account's fine-grained token in `GH_TOKEN`. Then require a pull request with one approval, and approval of the most recent push, on the target branch, and keep the agent's account off the bypass list. An author cannot approve their own pull request, so nothing merges until you approve it.

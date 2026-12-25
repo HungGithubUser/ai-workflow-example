@@ -45,6 +45,16 @@ test('nested list is indented', () => {
   assert.equal(adfToMarkdown(d), '- parent\n  - child');
 });
 
+test('list item keeps its paragraphs, code block and nested list apart', () => {
+  const inner = { type: 'bulletList', content: [{ type: 'listItem', content: [para(text('child'))] }] };
+  const code = { type: 'codeBlock', attrs: { language: 'sh' }, content: [text('a\n\nb')] };
+  const d = doc({
+    type: 'orderedList',
+    content: [{ type: 'listItem', content: [para(text('One.')), para(text('Two.')), code, inner] }],
+  });
+  assert.equal(adfToMarkdown(d), '1. One.\n\n   Two.\n\n   ```sh\n   a\n\n   b\n   ```\n   - child');
+});
+
 test('codeBlock keeps language and content', () => {
   const d = doc({ type: 'codeBlock', attrs: { language: 'js' }, content: [text('const a = 1;')] });
   assert.equal(adfToMarkdown(d), '```js\nconst a = 1;\n```');

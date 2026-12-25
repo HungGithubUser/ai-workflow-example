@@ -73,31 +73,29 @@ function table(node) {
   return [line(rows[0]), sep, ...rows.slice(1).map(line)].join('\n');
 }
 
-function list(node, ordered, indent) {
-  const pad = '  '.repeat(indent);
+function list(node, ordered) {
   return (node.content ?? [])
     .map((item, i) => {
       const marker = ordered ? `${(node.attrs?.order ?? 1) + i}.` : '-';
-      const parts = (item.content ?? []).map((child) => {
-        if (child.type === 'bulletList') return '\n' + list(child, false, indent + 1);
-        if (child.type === 'orderedList') return '\n' + list(child, true, indent + 1);
-        return block(child, indent + 1).trim();
-      });
-      return `${pad}${marker} ${parts.join('')}`;
+      const body = (item.content ?? [])
+        .map((child, n) => (n === 0 ? '' : /List$/.test(child.type) ? '\n' : '\n\n') + block(child))
+        .join('');
+      // Everything after the first line is indented to stay inside the item.
+      return `${marker} ${body.replace(/\n(?!\n)/g, '\n' + ' '.repeat(marker.length + 1))}`;
     })
     .join('\n');
 }
 
-function block(node, indent = 0) {
+function block(node) {
   switch (node.type) {
     case 'paragraph':
       return inline(node.content);
     case 'heading':
       return `${'#'.repeat(node.attrs?.level ?? 1)} ${inline(node.content)}`;
     case 'bulletList':
-      return list(node, false, indent);
+      return list(node, false);
     case 'orderedList':
-      return list(node, true, indent);
+      return list(node, true);
     case 'codeBlock':
       return '```' + (node.attrs?.language ?? '') + '\n' + inline(node.content) + '\n```';
     case 'panel':
